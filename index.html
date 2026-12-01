@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Tasks ♡</title>
+  <meta name="description" content="A soft little to-do list that saves in your browser.">
+  <meta name="theme-color" content="#ffeef5">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="blobs" aria-hidden="true">
+    <span class="blob blob--a"></span>
+    <span class="blob blob--b"></span>
+    <span class="blob blob--c"></span>
+  </div>
+
+  <main class="app">
+    <header class="head">
+      <div class="head__text">
+        <h1 class="head__title">My Tasks <span class="head__heart">♡</span></h1>
+        <p class="head__date" id="today"></p>
+      </div>
+      <div class="head__badge" aria-hidden="true">✿</div>
+    </header>
+
+    <form class="new" id="new-form" autocomplete="off">
+      <input
+        class="new__input"
+        id="new-input"
+        type="text"
+        name="task"
+        placeholder="What would you like to do?"
+        aria-label="New task"
+        maxlength="200"
+        required>
+      <button class="new__btn" type="submit" aria-label="Add task">
+        <span class="new__plus">+</span> Add
+      </button>
+    </form>
+
+    <nav class="filters" aria-label="Filter tasks">
+      <button class="filters__tab is-active" type="button" data-filter="all">All <span class="filters__count" id="count-all">0</span></button>
+      <button class="filters__tab" type="button" data-filter="active">Active <span class="filters__count" id="count-active">0</span></button>
+      <button class="filters__tab" type="button" data-filter="done">Done <span class="filters__count" id="count-done">0</span></button>
+    </nav>
+
+    <ul class="list" id="list"></ul>
+
+    <p class="empty" id="empty" hidden>
+      <span class="empty__mark" aria-hidden="true">♡</span>
+      Nothing here yet. Add your first task above.
+    </p>
+
+    <footer class="foot">
+      <span class="foot__summary" id="summary">0 tasks</span>
+      <button class="foot__clear" id="clear-done" type="button">Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
