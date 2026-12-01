@@ -8,6 +8,7 @@ A small to-do list that runs entirely in the browser. No account, no backend —
 
 - Add a task, click it to edit, click the box to mark it done, `×` to delete
 - Filter by All / Active / Done, with live counts
+- The flower button at the top right cycles four soft color palettes (rose, lilac, peach, mint) and remembers your pick
 - Clear all completed tasks in one click
 - Remembers your tasks after a reload
 - Follows the system light/dark setting, and works down to phone width
