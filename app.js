@@ -2,6 +2,8 @@
   'use strict';
 
   var STORAGE_KEY = 'tasks.v1';
+  var THEME_KEY = 'theme.v1';
+  var THEMES = ['rose', 'lilac', 'peach', 'mint'];
   var FILTERS = ['all', 'active', 'done'];
 
   var els = {
@@ -15,7 +17,8 @@
     countAll: document.getElementById('count-all'),
     countActive: document.getElementById('count-active'),
     countDone: document.getElementById('count-done'),
-    tabs: Array.prototype.slice.call(document.querySelectorAll('.filters__tab'))
+    tabs: Array.prototype.slice.call(document.querySelectorAll('.filters__tab')),
+    themeBtn: document.getElementById('theme-btn')
   };
 
   var state = {
@@ -203,6 +206,49 @@
   function clearDone() {
     state.tasks = state.tasks.filter(function (t) { return !t.done; });
     persistAndRender();
+  }
+
+  function readTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      return THEMES.indexOf(saved) >= 0 ? saved : 'rose';
+    } catch (err) {
+      return 'rose';
+    }
+  }
+
+  function applyTheme(name) {
+    if (name === 'rose') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', name);
+    }
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      var soft = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+      if (soft) meta.setAttribute('content', soft);
+    }
+  }
+
+  function nextTheme() {
+    var current = readTheme();
+    var next = THEMES[(THEMES.indexOf(current) + 1) % THEMES.length];
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (err) {
+      /* private mode: the theme just won't stick */
+    }
+    if (els.themeBtn) {
+      els.themeBtn.setAttribute('aria-label', 'Change colors (now ' + next + ')');
+      els.themeBtn.title = 'Colors: ' + next;
+    }
+  }
+
+  applyTheme(readTheme());
+
+  if (els.themeBtn) {
+    els.themeBtn.addEventListener('click', nextTheme);
   }
 
   els.form.addEventListener('submit', function (e) {
