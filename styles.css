@@ -1,4 +1,6 @@
-:root {
+/* Palettes: the flower button cycles through these. */
+:root,
+html[data-theme="rose"] {
   --bg: #fff7fa;
   --bg-deep: #ffeef5;
   --card: #ffffff;
@@ -16,8 +18,48 @@
   --font-display: "Baloo 2", "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
 }
 
+html[data-theme="lilac"] {
+  --bg: #faf7ff;
+  --bg-deep: #f0eaff;
+  --ink: #322a44;
+  --ink-soft: #857a99;
+  --line: #e9e0fb;
+  --accent: #8a6bd1;
+  --accent-2: #b79cf0;
+  --accent-soft: #efe8ff;
+  --danger: #b2547f;
+  --shadow: 0 2px 6px rgba(138, 107, 209, .08), 0 22px 44px rgba(138, 107, 209, .14);
+}
+
+html[data-theme="peach"] {
+  --bg: #fff9f4;
+  --bg-deep: #ffeedf;
+  --ink: #3f2f26;
+  --ink-soft: #97806f;
+  --line: #f9e2d0;
+  --accent: #e0834f;
+  --accent-2: #f5b489;
+  --accent-soft: #ffe9d8;
+  --danger: #c25b45;
+  --shadow: 0 2px 6px rgba(224, 131, 79, .08), 0 22px 44px rgba(224, 131, 79, .14);
+}
+
+html[data-theme="mint"] {
+  --bg: #f5fdfa;
+  --bg-deep: #e4f7f0;
+  --ink: #24382f;
+  --ink-soft: #7b968b;
+  --line: #d9efe6;
+  --accent: #3fa383;
+  --accent-2: #86d3b8;
+  --accent-soft: #ddf5ec;
+  --danger: #b4574a;
+  --shadow: 0 2px 6px rgba(63, 163, 131, .08), 0 22px 44px rgba(63, 163, 131, .14);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root,
+  html[data-theme="rose"] {
     --bg: #1c1218;
     --bg-deep: #241521;
     --card: #271a21;
@@ -30,6 +72,48 @@
     --accent-soft: #3a2430;
     --danger: #f090a3;
     --shadow: 0 2px 6px rgba(0, 0, 0, .28), 0 22px 44px rgba(0, 0, 0, .4);
+  }
+
+  html[data-theme="lilac"] {
+    --bg: #16131f;
+    --bg-deep: #1d1829;
+    --card: #221d2f;
+    --ink: #f0eaf9;
+    --ink-soft: #a99fbd;
+    --line: #332b45;
+    --accent: #b79cf0;
+    --accent-2: #8a6bd1;
+    --accent-ink: #1b1428;
+    --accent-soft: #2f2740;
+    --danger: #e79bb8;
+  }
+
+  html[data-theme="peach"] {
+    --bg: #1f1712;
+    --bg-deep: #271d16;
+    --card: #2b201a;
+    --ink: #f9ece2;
+    --ink-soft: #bda08c;
+    --line: #3d2c22;
+    --accent: #f5b489;
+    --accent-2: #e0834f;
+    --accent-ink: #2a1a10;
+    --accent-soft: #3a2a20;
+    --danger: #ef9c86;
+  }
+
+  html[data-theme="mint"] {
+    --bg: #101a17;
+    --bg-deep: #16231e;
+    --card: #1a2721;
+    --ink: #e8f6f0;
+    --ink-soft: #9bb5aa;
+    --line: #26382f;
+    --accent: #86d3b8;
+    --accent-2: #3fa383;
+    --accent-ink: #0d1f19;
+    --accent-soft: #23362e;
+    --danger: #ef9a8d;
   }
 }
 
@@ -47,6 +131,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background .35s ease, color .25s ease;
 }
 
 .blobs {
@@ -68,19 +153,19 @@ body {
 .blob--a {
   width: 340px; height: 340px;
   top: -120px; left: -90px;
-  background: radial-gradient(circle at 30% 30%, #ffd3e4, transparent 70%);
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--accent-2) 70%, #ffffff), transparent 70%);
 }
 
 .blob--b {
   width: 300px; height: 300px;
   top: 30%; right: -120px;
-  background: radial-gradient(circle at 40% 40%, #ffe2c9, transparent 70%);
+  background: radial-gradient(circle at 40% 40%, color-mix(in srgb, var(--accent-2) 40%, #ffe9c9), transparent 70%);
 }
 
 .blob--c {
   width: 320px; height: 320px;
   bottom: -140px; left: 20%;
-  background: radial-gradient(circle at 50% 50%, #e8d6ff, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 45%, #e8d6ff), transparent 70%);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -139,8 +224,18 @@ body {
   font-size: 19px;
   color: var(--accent);
   background: var(--accent-soft);
+  border: 1.5px solid transparent;
   border-radius: 14px;
+  cursor: pointer;
+  transition: transform .18s ease, background .2s ease, color .2s ease, border-color .2s ease;
 }
+
+.head__badge:hover {
+  transform: rotate(12deg) scale(1.06);
+  border-color: var(--accent-2);
+}
+
+.head__badge:active { transform: scale(.94); }
 
 .new { display: flex; gap: 9px; margin-bottom: 18px; }
 
@@ -211,7 +306,7 @@ body {
 .filters__tab.is-active {
   color: var(--accent);
   background: var(--accent-soft);
-  border-color: #ffd6e6;
+  border-color: var(--accent-2);
 }
 
 @media (prefers-color-scheme: dark) {
