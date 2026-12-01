@@ -1,0 +1,30 @@
+# Tasks
+
+A small to-do list that runs entirely in the browser. No account, no backend — every task is saved in `localStorage` on the device.
+
+**Live:** https://zeinbahmed21.github.io/todo-list/
+
+## What it does
+
+- Add a task, click it to edit, click the box to mark it done, `×` to delete
+- Filter by All / Active / Done, with live counts
+- Clear all completed tasks in one click
+- Remembers your tasks after a reload
+- Follows the system light/dark setting, and works down to phone width
+
+## Run it locally
+
+Open `index.html` in a browser, or serve the folder:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page structure |
+| `styles.css` | Layout, color tokens, dark mode |
+| `app.js` | State, storage, rendering, editing |
