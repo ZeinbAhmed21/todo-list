@@ -8,7 +8,10 @@
 
 <p align="center"><img src="docs/preview.png" alt="The Tasks app in the rose theme" width="620"></p>
 
-A small to-do list that runs entirely in the browser. No account, no backend, no build step: every task is saved in `localStorage` on the device, so it is still there after a reload.
+A small to-do list that runs entirely in the browser.
+
+**Live:** https://zeinbahmed21.github.io/tasks/ - a published build of this repo, hosted under the portfolio site. This repository is the source of truth for the code; the live copy is the same three files, pushed whenever they change.
+ No account, no backend, no build step: every task is saved in `localStorage` on the device, so it is still there after a reload.
 
 ## What it does
 
