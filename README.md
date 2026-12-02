@@ -43,4 +43,4 @@ One `state` object (tasks plus the current filter) and one `render()` pass. Any 
 
 ## License
 
-See [LICENSE](LICENSE) if present; otherwise treat the code as free to read and learn from.
+No license file yet. Read and learn from it; ask before reusing it in your own project.
