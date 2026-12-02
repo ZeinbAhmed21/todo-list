@@ -1,5 +1,10 @@
 # Tasks
 
+<p><img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&labelColor=2b2b2b&logo=html5&logoColor=white" alt="HTML5">
+<img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&labelColor=2b2b2b&logo=css3&logoColor=white" alt="CSS3">
+<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&labelColor=2b2b2b&logo=javascript&logoColor=black" alt="JavaScript">
+<img src="https://img.shields.io/badge/localStorage-4b5563?style=flat-square&labelColor=2b2b2b" alt="localStorage"></p>
+
 A small to-do list that runs entirely in the browser. No account, no backend — every task is saved in `localStorage` on the device.
 
 **Live:** https://zeinbahmed21.github.io/todo-list/
